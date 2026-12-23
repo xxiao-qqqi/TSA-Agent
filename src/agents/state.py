@@ -12,6 +12,11 @@ def merge_dicts(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
     return {**left, **right}
 
 
+def append_docs(left: list[dict[str, Any]], right: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """并行专家检索结果的 reducer：合并 Send 返回的多路证据。"""
+    return (left or []) + (right or [])
+
+
 class Document(TypedDict, total=False):
     """检索到的单个片段。"""
 
@@ -41,6 +46,17 @@ class TSAState(TypedDict, total=False):
     answer: str
     citations: list[str]
     reflection_notes: list[str]
+
+    # TSA-Agent 完整状态图字段（与上方旧骨架字段兼容）
+    question_year: int | None
+    company: str | None
+    doc_types: list[str]
+    expert_tasks: list[dict[str, Any]]
+    expert_evidence: Annotated[list[dict[str, Any]], append_docs]
+    verification: dict[str, Any]
+    retry_count: int
+    temporal_mismatch: float
+    final_score: float
 
     # 控制与评估
     iteration: int

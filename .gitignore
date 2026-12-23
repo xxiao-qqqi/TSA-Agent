@@ -37,7 +37,10 @@ experiments/*/logs/
 *.jsonl
 !data/benchmark/qa.example.jsonl
 
-# Notebook 与系统文件
+# Notebook / IDE / 系统文件
 .ipynb_checkpoints/
+.idea/
+.vscode/
+.workbuddy/
 .DS_Store
 Thumbs.db

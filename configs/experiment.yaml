@@ -5,6 +5,8 @@
 name: baseline
 seed: 42
 max_iterations: 2
+max_retries: 2            # 核验失败回查上限
+verifier_threshold: 0.75  # 事实一致性通过阈值
 tags:
   - langgraph
   - annual-report-rag
@@ -26,6 +28,9 @@ retrieval:
   bm25_weight: 0.5
   rerank_top_k: 4
   vector_collection: tsa_annual_reports
+  temporal_decay_lambda: 0.35    # 时效衰减系数 lambda
+  expert_names: [financial, violation, chain, report_text]
+  reranker_model: BAAI/bge-reranker-large
 
 ablation:
   use_query_rewrite: false       # 查询改写
@@ -35,3 +40,9 @@ ablation:
   use_reflection: false          # 答案自检与二次检索
   use_citation: true             # 来源引用
   use_evaluation: false          # 评估节点
+  # TSA-Agent 方法核心开关
+  use_struct_chunk: true         # RQ1 结构感知切块 + 元数据
+  use_metadata_filter: true      # 公司/年份/类型元数据过滤
+  use_temporal_rerank: true      # RQ2 相关度 × 时间衰减
+  use_verifier: true             # RQ3 核验智能体交叉复核
+  use_multi_expert: true         # RQ3 并行专家检索 vs 单智能体基线
