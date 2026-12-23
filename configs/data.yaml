@@ -1,0 +1,20 @@
+# TSA-Agent 数据层配置
+# 原始年报/数据不入库（见 .gitignore），处理产物落在 data/processed/
+
+raw_dir: data/raw                       # 原始 PDF、表格、财务 CSV
+processed_dir: data/processed           # 切分后的 chunks.jsonl 与 manifest.json
+benchmark_dir: data/benchmark           # 评测集（QA + 证据 chunk id）
+manifest_file: data/processed/manifest.json
+chunks_file: data/processed/chunks.jsonl
+benchmark_file: data/benchmark/qa.jsonl
+
+pdf_engine: pymupdf                     # pymupdf | pdfplumber
+min_page_chars: 20                      # 低于该字符数视为扫描页，跳过并记入 manifest
+chunk_size: 800                         # 与 configs/experiment.yaml 的 retrieval.chunk_size 保持一致
+chunk_overlap: 120
+chunk_by: paragraph                     # paragraph | sentence
+id_namespace: tsa
+
+financial_provider: none                # none | csv | tushare | akshare
+financial_csv: null
+tushare_token_env: TUSHARE_TOKEN

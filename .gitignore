@@ -35,6 +35,7 @@ outputs/*
 experiments/*/logs/
 *.log
 *.jsonl
+!data/benchmark/qa.example.jsonl
 
 # Notebook 与系统文件
 .ipynb_checkpoints/
