@@ -3,7 +3,7 @@
 # Install PyTorch first:
 #   pip install torch==2.7.0+cu126 torchvision==0.22.0+cu126 --index-url https://download.pytorch.org/whl/cu126
 # Then:
-#   pip install -r tsa_agent_requirements.txt
+#   pip install -r requirements.txt
 
 # LLM / Embedding / Rerank
 transformers==4.46.3
