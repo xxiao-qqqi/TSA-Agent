@@ -69,7 +69,12 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=None, help="可选 ExperimentConfig YAML")
     args = parser.parse_args()
 
-    benchmark = load_jsonl(args.benchmark)
+    benchmark_path = args.benchmark
+    if not benchmark_path.exists() and benchmark_path.name == "qa.jsonl":
+        fallback = benchmark_path.with_name("qa.example.jsonl")
+        if fallback.exists():
+            benchmark_path = fallback
+    benchmark = load_jsonl(benchmark_path)
     chunks = load_jsonl(args.chunks)
     if not benchmark or not chunks:
         print(f"基准或语料为空：benchmark={len(benchmark)} 条, chunks={len(chunks)} 条")
@@ -87,26 +92,29 @@ def main() -> None:
         for name, cfg in chain.items():
             rows = []
             for item in benchmark:
+                meta = item.get("metadata") or {}
+                year = item.get("year") or meta.get("year")
+                company = item.get("company") or meta.get("company") or meta.get("company_name")
+                gold = item.get("gold_answer") or item.get("answer") or ""
                 start = time.perf_counter()
                 result = run_tsa_agent(
                     item["question"],
                     cfg,
                     documents=chunks,
-                    question_year=item.get("year"),
-                    company=item.get("company"),
+                    question_year=year,
+                    company=company,
                 )
                 latency = time.perf_counter() - start
                 docs = result.get("reranked_docs") or result.get("retrieved_docs") or []
-                gold = item.get("gold_answer", "")
                 row = {
                     "experiment": name,
-                    "id": item.get("id"),
+                    "id": item.get("id") or item.get("qa_id"),
                     "question": item["question"],
                     "accuracy": proxy_accuracy(result.get("answer", ""), gold),
                     "top5_hit": top_k_hit(result.get("retrieved_docs", []), gold, k=5),
                     "temporal_mismatch": result.get(
                         "temporal_mismatch",
-                        temporal_mismatch_rate(docs, item.get("year")),
+                        temporal_mismatch_rate(docs, year),
                     ),
                     "faithfulness": (
                         result.get("verification", {}).get("faithfulness_score") or None
