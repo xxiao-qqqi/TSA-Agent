@@ -1,0 +1,54 @@
+# TSA-Agent graduation project dependencies
+# Python 3.11, CUDA 12.6 (RTX 4060 Laptop)
+# Install PyTorch first:
+#   pip install torch==2.7.0+cu126 torchvision==0.22.0+cu126 --index-url https://download.pytorch.org/whl/cu126
+# Then:
+#   pip install -r tsa_agent_requirements.txt
+
+# LLM / Embedding / Rerank
+transformers==4.46.3
+sentence-transformers==4.1.0
+accelerate==1.7.0
+huggingface-hub==0.31.2
+# Pin native DLL stack: pyarrow>=21 + datasets 5 crashes on Windows with sentence-transformers 4.1
+pyarrow==20.0.0
+datasets==3.6.0
+onnxruntime==1.22.0
+safetensors==0.5.3
+
+# Agent orchestration (LangGraph primary, CrewAI optional baseline)
+langchain==0.3.25
+langchain-core==0.3.74
+langchain-community==0.3.24
+langgraph==0.6.7
+langsmith==0.3.45
+crewai==1.7.0
+
+# Retrieval / Vector DB / Evaluation
+chromadb==1.1.1
+rank-bm25==0.2.2
+ragas==0.2.15
+scikit-learn
+
+# Data acquisition / PDF parsing / Storage
+pandas==2.2.3
+numpy==2.2.5
+pdfplumber==0.11.8
+pymupdf
+tushare
+akshare
+openpyxl
+sqlalchemy
+requests
+
+# API / Web demo / Utils
+pydantic==2.11.9
+fastapi==0.115.9
+uvicorn
+streamlit
+openai
+dashscope
+python-dotenv
+loguru
+tqdm
+jieba
