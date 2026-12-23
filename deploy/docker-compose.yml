@@ -1,0 +1,43 @@
+# TSA-Agent 本地 MySQL（macOS Apple Silicon / Intel 与 Windows 通用）
+#
+# 用法（在项目根目录执行）：
+#   docker compose -f deploy/docker-compose.yml --env-file .env up -d
+#   docker compose -f deploy/docker-compose.yml ps
+#   docker compose -f deploy/docker-compose.yml down          # 停止（保留数据卷）
+#   docker compose -f deploy/docker-compose.yml down -v       # 停止并清空数据
+#
+# 说明：
+# 1) MYSQL_ROOT_PASSWORD 复用 .env 里的 MYSQL_PASSWORD，保证与 scripts/load_mysql.py 一致；
+#    .env 不存在时回退为 tsa_root_pw，请自行在两处保持一致。
+# 2) 首次启动（空数据卷）时容器会自动执行 deploy/mysql/schema.sql 建库建表；
+#    之后再次启动不会重复执行，如需重建请加 down -v 或手动执行 schema.sql。
+# 3) Apple Silicon 默认拉取 arm64 镜像，无需 --platform 指定 linux/amd64。
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: tsa-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:-tsa_root_pw}
+      MYSQL_DATABASE: ${MYSQL_DB:-tsa_agent}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - tsa_mysql_data:/var/lib/mysql
+      - ./mysql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  tsa_mysql_data:
+    name: tsa_mysql_data

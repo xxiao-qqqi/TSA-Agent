@@ -1,0 +1,18 @@
+# 统一换行符：源码与文本统一 LF，避免 Windows(CRLF) 与 macOS/Linux 来回提交产生整文件 diff
+* text=auto eol=lf
+
+# Windows 批处理保留 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件不做换行转换
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.xlsx binary
+*.xls binary
+*.parquet binary
+*.sqlite3 binary

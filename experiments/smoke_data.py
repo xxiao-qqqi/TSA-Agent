@@ -17,7 +17,15 @@ from src.data.financial import build_financial_fetcher
 from src.data.ingest import ingest, load_chunks, parse_filename_meta
 from src.retrieval.structural_chunk import Chunk, metadata_filter
 
-CJK_FONT = Path("C:/Windows/Fonts/msyh.ttc")
+CJK_FONT_CANDIDATES = [
+    Path("C:/Windows/Fonts/msyh.ttc"),  # Windows 微软雅黑
+    Path("/System/Library/Fonts/PingFang.ttc"),  # macOS
+    Path("/System/Library/Fonts/STHeiti Light.ttc"),
+    Path("/System/Library/Fonts/Hiragino Sans GB.ttc"),
+    Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),  # Linux
+    Path("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"),
+]
+CJK_FONT = next((p for p in CJK_FONT_CANDIDATES if p.exists()), CJK_FONT_CANDIDATES[0])
 PAGES = [
     (
         "第一节 主要财务数据\n"

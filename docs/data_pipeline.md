@@ -31,7 +31,10 @@
 | `scripts/build_qa_seed.py` | 基于入库 chunk 构造带证据 `chunk_id` 的评测 QA 种子集 |
 | `scripts/load_mysql.py` | 建表并导入公告、供应链、财务指标、报告/切块、QA 到 MySQL |
 | `deploy/mysql/schema.sql` | MySQL 8 建表 DDL（8 张表） |
+| `deploy/docker-compose.yml` | 一键起本地 MySQL 8（挂载 schema.sql 初始化，Mac / Windows 通用） |
 | `.env.example` | 数据库连接变量模板，复制为 `.env` 使用（`.env` 已被忽略） |
+| `requirements-lite.txt` | 轻量开发依赖（不含 torch / chromadb 等 ML 组件，适合 macOS 做系统开发） |
+| `docs/setup_mac.md` | macOS 开发环境配置：轻量环境、Docker/Homebrew/SSH 隧道三种 MySQL 接法、跨平台差异 |
 
 ## 3. 前置条件
 

@@ -1,0 +1,51 @@
+# TSA-Agent 轻量开发依赖（macOS / 只做系统与接口开发时使用）
+#
+# 不包含：torch / torchvision / transformers / sentence-transformers / chromadb /
+#         ragas / crewai / datasets / onnxruntime / akshare / tushare
+# 这些属于"离线实验与向量检索"依赖，只在高性能机器（Windows + GPU）上安装，
+# 详见 requirements.txt；Mac 只负责代码、接口、前端与文档，无需安装。
+#
+# 安装：
+#   python3.11 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements-lite.txt
+# 自检：
+#   python verify_tsa_env.py --lite
+#
+# 说明：
+# - 源码对 sentence_transformers / chromadb 采用延迟导入，未装它们时仍可导入
+#   src.agents、src.data 等模块；向量检索会退化为词法通道（rank-bm25）。
+# - 如确需在 Mac 上跑完整向量检索，请直接在 Mac 上安装 torch（arm64 CPU/MPS 轮子）
+#   与 sentence-transformers、chromadb，版本与 requirements.txt 保持一致。
+
+# 数据处理 / PDF 解析 / 数据库
+pandas==2.2.3
+numpy==2.2.5
+pyarrow==20.0.0
+pymupdf
+pdfplumber==0.11.8
+openpyxl
+sqlalchemy
+pymysql
+requests
+
+# Agent 编排（延迟导入，仅接口开发也建议装上）
+langchain==0.3.25
+langchain-core==0.3.74
+langchain-community==0.3.24
+langgraph==0.6.7
+langsmith==0.3.45
+
+# 轻量检索
+rank-bm25==0.2.2
+jieba
+
+# API / Web 系统 / 工具
+pydantic==2.11.9
+fastapi==0.115.9
+uvicorn
+streamlit
+openai
+dashscope
+python-dotenv
+loguru
+tqdm
