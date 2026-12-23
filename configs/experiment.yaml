@@ -1,0 +1,37 @@
+# TSA-Agent 默认实验配置（baseline）
+# 运行：python experiments/smoke_graph.py
+# 修改消融开关可做对照实验，无需改动图代码。
+
+name: baseline
+seed: 42
+max_iterations: 2
+tags:
+  - langgraph
+  - annual-report-rag
+
+model:
+  provider: mock          # mock | openai | dashscope
+  model_name: qwen-plus
+  temperature: 0.0
+  max_tokens: 2048
+  api_key_env: DASHSCOPE_API_KEY
+  base_url: null
+
+retrieval:
+  embedding_model: BAAI/bge-small-zh-v1.5
+  device: cuda
+  chunk_size: 800
+  chunk_overlap: 120
+  top_k: 8
+  bm25_weight: 0.5
+  rerank_top_k: 4
+  vector_collection: tsa_annual_reports
+
+ablation:
+  use_query_rewrite: false       # 查询改写
+  use_hybrid_retrieval: true     # 混合检索（关掉则仅稠密通道）
+  use_rerank: true               # 重排
+  use_financial_api: false       # tushare / akshare 财务数据补充
+  use_reflection: false          # 答案自检与二次检索
+  use_citation: true             # 来源引用
+  use_evaluation: false          # 评估节点
