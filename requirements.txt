@@ -39,6 +39,7 @@ tushare
 akshare
 openpyxl
 sqlalchemy
+pymysql
 requests
 
 # API / Web demo / Utils

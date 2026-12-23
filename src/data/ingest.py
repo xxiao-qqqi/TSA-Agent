@@ -37,10 +37,20 @@ def parse_filename_meta(filename: str) -> dict[str, Any]:
     stem = Path(filename).stem
     code_m = STOCK_CODE_RE.search(stem)
     year_m = YEAR_RE.search(stem)
-    company = STOCK_CODE_RE.sub("", stem)
-    company = YEAR_RE.sub("", company)
-    company = re.sub(r"年度报告|年年度|年报|摘要|全文|正文|公告", "", company)
-    company = re.sub(r"[\s_\-.]+", "", company).strip()
+    # 新命名规范 {code}_{简称}_{year}...：优先取第二段作为公司简称，避免违规公告等后缀污染
+    parts = [p for p in stem.split("_") if p.strip()]
+    company = ""
+    if len(parts) >= 2 and code_m and code_m.group(1) in parts[0]:
+        candidate = YEAR_RE.sub("", parts[1])
+        candidate = re.sub(r"年度报告|年年度|年报|摘要|全文|正文|公告", "", candidate)
+        candidate = re.sub(r"[\s_\-.]+", "", candidate).strip()
+        if candidate:
+            company = candidate
+    if not company:
+        company = STOCK_CODE_RE.sub("", stem)
+        company = YEAR_RE.sub("", company)
+        company = re.sub(r"年度报告|年年度|年报|摘要|全文|正文|公告", "", company)
+        company = re.sub(r"[\s_\-.]+", "", company).strip()
     return {
         "stock_code": code_m.group(1) if code_m else "",
         "company": company,
