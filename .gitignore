@@ -51,3 +51,9 @@ thesis/3-毕业设计（论文）附件及附表/
 # 未填写的空白模板副本（中间产物，以 .docx 交付件为准）
 thesis/01-proposal/开题报告初稿-附表五.doc
 thesis/01-proposal/附表五_学生开题报告表_填报稿.doc
+
+# 开题编制临时文件及第三方全文打包（本地保留）
+thesis/01-proposal/.开题编制/
+~$*
+thesis/08-references/metadata/
+thesis/08-references/*.zip

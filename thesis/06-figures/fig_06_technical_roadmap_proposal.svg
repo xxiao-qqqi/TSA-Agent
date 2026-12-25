@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1300" viewBox="0 0 1500 1300"><rect width="100%" height="100%" fill="white"/>
+<text x="378.5" y="12" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="37" font-weight="700" fill="#294c68">面向供应链风险识别的 TSA-Agent 技术路线</text>
+<rect x="15" y="73" width="165" height="53" rx="8" fill="#294c68" stroke="#294c68" stroke-width="2"/>
+<text x="39.5" y="86" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="white">研究思路</text>
+<rect x="205" y="73" width="1090" height="53" rx="8" fill="#294c68" stroke="#294c68" stroke-width="2"/>
+<text x="692.0" y="86" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="white">研究内容</text>
+<rect x="1320" y="73" width="165" height="53" rx="8" fill="#294c68" stroke="#294c68" stroke-width="2"/>
+<text x="1344.5" y="86" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="white">研究方法</text>
+<rect x="15" y="147" width="165" height="151" rx="8" fill="#eaf0f5" stroke="#a5b6c2" stroke-width="2"/>
+<text x="35.0" y="205.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#294c68">提出问题</text>
+<rect x="1320" y="147" width="165" height="151" rx="8" fill="#f4f6f8" stroke="#a5b6c2" stroke-width="2"/>
+<text x="1348.0" y="180.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">文献研究</text>
+<text x="1348.0" y="222.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">任务界定</text>
+<rect x="205" y="147" width="1090" height="151" rx="8" fill="#f6f8fa" stroke="#a5b6c2" stroke-width="2"/>
+<text x="228" y="165" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#294c68">供应链风险任务：集中与依赖变化、履约与合规线索</text>
+<text x="228" y="211" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#243b4b">核心难点：结构割裂（RQ1）／时间错配（RQ2）／证据不足（RQ3）</text>
+<text x="228" y="254" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#243b4b">任务边界：依据公开披露识别风险线索，结论必须有证据支持</text>
+<rect x="15" y="322" width="165" height="170" rx="8" fill="#eaf0f5" stroke="#a5b6c2" stroke-width="2"/>
+<text x="35.0" y="390.0" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#294c68">分析问题</text>
+<rect x="1320" y="322" width="165" height="170" rx="8" fill="#f4f6f8" stroke="#a5b6c2" stroke-width="2"/>
+<text x="1348.0" y="365.0" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">数据治理</text>
+<text x="1348.0" y="407.0" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">标注复核</text>
+<rect x="205" y="322" width="1090" height="170" rx="8" fill="#f6f8fa" stroke="#a5b6c2" stroke-width="2"/>
+<text x="228" y="340" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#294c68">多源数据：年报＋相关公告＋财务指标＋供应链记录</text>
+<text x="228" y="386" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#243b4b">证据组织：清洗去重 → 企业／年度关联 → 章节、来源与发布日期</text>
+<text x="228" y="431" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#243b4b">样本与题集：11家企业试点 → 扩展企业与年份 → 标注及数据集划分</text>
+<rect x="15" y="516" width="165" height="465" rx="8" fill="#eaf0f5" stroke="#a5b6c2" stroke-width="2"/>
+<text x="35.0" y="731.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#294c68">解决问题</text>
+<rect x="1320" y="516" width="165" height="465" rx="8" fill="#f4f6f8" stroke="#a5b6c2" stroke-width="2"/>
+<text x="1348.0" y="664.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">结构感知</text>
+<text x="1348.0" y="706.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">混合检索</text>
+<text x="1334.5" y="748.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">智能体协作</text>
+<text x="1348.0" y="790.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">证据核验</text>
+<rect x="205" y="516" width="1090" height="465" rx="8" fill="white" stroke="#a5b6c2" stroke-width="2"/>
+<rect x="228" y="536" width="1025" height="91" rx="8" fill="#f2f6f9" stroke="#a5b6c2" stroke-width="2"/>
+<text x="248" y="548" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#294c68">RQ1　结构感知证据索引</text>
+<text x="248" y="590" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">章节切块＋企业／年度／类型元数据，保留指标口径与出处</text>
+<rect x="228" y="656" width="1025" height="91" rx="8" fill="#f2f6f9" stroke="#a5b6c2" stroke-width="2"/>
+<text x="248" y="668" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#294c68">RQ2　时效感知混合检索</text>
+<text x="248" y="710" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">时间约束 → BM25＋向量召回 → 跨期证据覆盖与时效重排</text>
+<rect x="228" y="776" width="1025" height="91" rx="8" fill="#eef5f4" stroke="#a5b6c2" stroke-width="2"/>
+<text x="248" y="788" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#286865">RQ3　多智能体风险分析与核验</text>
+<text x="248" y="830" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">财务／公告／供应链／年报专家 → 风险线索生成 → 证据核验</text>
+<polyline points="740,627 740,653" fill="none" stroke="#294c68" stroke-width="3"/>
+<polygon points="740,653 735.2153791247765,643.0950818741205 744.7846208752235,643.0950818741205" fill="#294c68"/>
+<polyline points="740,747 740,773" fill="none" stroke="#294c68" stroke-width="3"/>
+<polygon points="740,773 735.2153791247765,763.0950818741205 744.7846208752235,763.0950818741205" fill="#294c68"/>
+<polyline points="740,868 740,894" fill="none" stroke="#294c68" stroke-width="3"/>
+<polygon points="740,894 735.2153791247765,884.0950818741205 744.7846208752235,884.0950818741205" fill="#294c68"/>
+<rect x="228" y="898" width="1025" height="62" rx="8" fill="#eaf3f0" stroke="#a5b6c2" stroke-width="2"/>
+<text x="406.5" y="915" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#286865">输出：风险类型＋线索＋年度＋证据引用＋判断限制</text>
+<polyline points="1255,824 1275,824 1275,701 1255,701" fill="none" stroke="#286865" stroke-width="3" stroke-dasharray="9 6"/>
+<polygon points="1255,701 1264.9049181258795,696.2153791247765 1264.9049181258795,705.7846208752235" fill="#286865"/>
+<text x="1000" y="873" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#286865">不通过：有限补查</text>
+<rect x="15" y="1005" width="165" height="231" rx="8" fill="#eaf0f5" stroke="#a5b6c2" stroke-width="2"/>
+<text x="35.0" y="1103.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#294c68">验证总结</text>
+<rect x="1320" y="1005" width="165" height="231" rx="8" fill="#f4f6f8" stroke="#a5b6c2" stroke-width="2"/>
+<text x="1348.0" y="1057.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">对照消融</text>
+<text x="1348.0" y="1099.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">独立评测</text>
+<text x="1348.0" y="1141.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#243b4b">案例分析</text>
+<rect x="205" y="1005" width="1090" height="231" rx="8" fill="#f6f8fa" stroke="#a5b6c2" stroke-width="2"/>
+<text x="228" y="1023" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#294c68">实验设计：基础RAG逐级对照＋单智能体对照＋关键模块消融</text>
+<text x="228" y="1070" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#243b4b">评价指标：风险识别F1、证据召回、事实一致性、时间错配与成本</text>
+<text x="228" y="1116" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#243b4b">质量复核：统一独立评测＋人工复核＋典型案例与失败分析</text>
+<text x="228" y="1162" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#243b4b">预期成果：TSA-Agent方法与原型、风险评测资料、实验结论与论文</text>
+<polyline points="97,300 97,319" fill="none" stroke="#829baa" stroke-width="3"/>
+<polygon points="97,319 92.21537912477646,309.0950818741206 101.78462087522354,309.0950818741206" fill="#829baa"/>
+<polyline points="750,300 750,319" fill="none" stroke="#829baa" stroke-width="3"/>
+<polygon points="750,319 745.2153791247765,309.0950818741206 754.7846208752235,309.0950818741206" fill="#829baa"/>
+<polyline points="1402,300 1402,319" fill="none" stroke="#829baa" stroke-width="3"/>
+<polygon points="1402,319 1397.2153791247765,309.0950818741206 1406.7846208752235,309.0950818741206" fill="#829baa"/>
+<polyline points="97,494 97,513" fill="none" stroke="#829baa" stroke-width="3"/>
+<polygon points="97,513 92.21537912477646,503.0950818741206 101.78462087522354,503.0950818741206" fill="#829baa"/>
+<polyline points="750,494 750,513" fill="none" stroke="#829baa" stroke-width="3"/>
+<polygon points="750,513 745.2153791247765,503.0950818741206 754.7846208752235,503.0950818741206" fill="#829baa"/>
+<polyline points="1402,494 1402,513" fill="none" stroke="#829baa" stroke-width="3"/>
+<polygon points="1402,513 1397.2153791247765,503.0950818741206 1406.7846208752235,503.0950818741206" fill="#829baa"/>
+<polyline points="97,983 97,1002" fill="none" stroke="#829baa" stroke-width="3"/>
+<polygon points="97,1002 92.21537912477646,992.0950818741205 101.78462087522354,992.0950818741205" fill="#829baa"/>
+<polyline points="750,983 750,1002" fill="none" stroke="#829baa" stroke-width="3"/>
+<polygon points="750,1002 745.2153791247765,992.0950818741205 754.7846208752235,992.0950818741205" fill="#829baa"/>
+<polyline points="1402,983 1402,1002" fill="none" stroke="#829baa" stroke-width="3"/>
+<polygon points="1402,1002 1397.2153791247765,992.0950818741205 1406.7846208752235,992.0950818741205" fill="#829baa"/>
+<text x="20" y="1260" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#566b79">注：图示为开题研究方案；虚线表示核验失败后的证据补查，证据不足时明确提示。</text>
+</svg>

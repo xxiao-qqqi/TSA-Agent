@@ -1,5 +1,13 @@
 # TSA-Agent 参考文献清单
 
+## 当前开题稿：33条文献
+
+当前使用 `01-proposal/开题报告_供应链风险识别_v3_33篇参考文献`，中文8条、英文25条。正文按首次出现顺序编号并设置Word原生上标，原有紧凑技术路线图保留。
+
+本轮核对与获取的全文统一归档至 `papers/proposal_33/`：共30篇PDF，另3条尚缺全文。该目录README逐条列出文件、计数来源与获取入口；详细状态见 `开题参考文献33篇_核验与全文状态.csv`，开题独立BibTeX见 `proposal_references_33.bib`。下方历史清单保留原路径，编号不等于当前开题编号。
+
+新增文献优先考虑经典高被引研究，同时保留TimeR4、HoH及中文新近研究以支撑时间机制和国内研究综述；不将新文献一概称为高被引。引用次数记录查询日期和来源，OpenAlex与中文期刊平台的数值不混作同口径排名。
+
 按学校《撰写规范》采用 **GB/T 7714-2015 顺序编码制**，正文引用序号置于右上角。对应 BibTeX 见 `references.bib`，已下载全文保存在 `papers/`（共 18 篇，均已校验 PDF 完整性）。
 
 标记说明：✅ 已下载全文；📄 仅书目（需通过知网 / 期刊官网 / 国家哲社文献中心获取）。
@@ -52,7 +60,17 @@
 
 [22] 📄 陈旭海, 吕家璇, 郑志恒. 面向地缘政治议题的Agentic RAG开源情报自动分析方法研究[J]. 情报理论与实践, 2026, 49(12): 121-130. DOI: 10.16353/j.cnki.1000-7490.2026.12.013.｜**LangGraph 编排+父子文档混合检索+模块消融，与本文方法最接近，强烈建议补下全文**
 
-## 三、与研究问题的对应速查
+## 三、供应链风险识别开题 v2 新增文献
+
+以下为新增书目，尚未下载全文。开题 v2 正文采用该文稿内部的13条顺序编号，与本清单编号独立。
+
+[23] 📄 CHRISTOPHER M, PECK H. Building the resilient supply chain[J]. The International Journal of Logistics Management, 2004, 15(2): 1-14. DOI: 10.1108/09574090410700275.｜供应链韧性与风险背景。
+
+[24] 📄 HO W, ZHENG T, YILDIZ H, et al. Supply chain risk management: A literature review[J]. International Journal of Production Research, 2015, 53(16): 5031-5069. DOI: 10.1080/00207543.2015.1030467.｜供应链风险管理与风险分类背景。
+
+[25] 📄 ES S, JAMES J, ESPINOSA-ANKE L, et al. RAGAS: Automated evaluation of retrieval augmented generation[C]//Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations. 2024: 150-158. DOI: 10.18653/v1/2024.eacl-demo.16.｜统一独立评测方法参考。
+
+## 四、与研究问题的对应速查
 
 | 研究问题 | 核心支撑文献 |
 |---|---|

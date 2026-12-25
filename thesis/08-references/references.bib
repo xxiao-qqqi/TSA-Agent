@@ -1,45 +1,85 @@
-% TSA-Agent 毕业论文参考文献库（GB/T 7714-2015 顺序编码制；BibTeX 供 LaTeX/Zotero 使用）
-% 已下载全文保存在本目录 papers/ 下；未下载全文的条目在备注中注明获取途径。
+% TSA-Agent统一参考文献库；33篇开题子集另见proposal_references_33.bib。
+% 已按DOI及规范化题名合并；旧有条目保留原键。
 
-% ========== 国际 A 类会议 / 期刊 ==========
+@article{christopher2004resilient,
+  title = {Building the resilient supply chain},
+  author = {CHRISTOPHER M and PECK H},
+  year = {2004},
+  journal = {The International Journal of Logistics Management},
+  url = {https://doi.org/10.1108/09574090410700275},
+  note = {已有本地全文；开题正文编号1},
+  volume = {15},
+  pages = {1--14},
+  number = {2},
+  doi = {10.1108/09574090410700275}
+}
+
+@article{ho2015supplyrisk,
+  title = {Supply chain risk management: A literature review},
+  author = {HO W and ZHENG T and YILDIZ H and others},
+  year = {2015},
+  journal = {International Journal of Production Research},
+  url = {https://doi.org/10.1080/00207543.2015.1030467},
+  note = {已有本地全文；开题正文编号2},
+  volume = {53},
+  pages = {5031--5069},
+  number = {16},
+  doi = {10.1080/00207543.2015.1030467}
+}
+
+@inproceedings{es2024ragas,
+  title = {RAGAS: Automated evaluation of retrieval augmented generation},
+  author = {ES S and JAMES J and ESPINOSA-ANKE L and others},
+  year = {2024},
+  booktitle = {Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations},
+  url = {https://doi.org/10.18653/v1/2024.eacl-demo.16},
+  note = {已有本地全文；开题正文编号31},
+  pages = {150--158},
+  doi = {10.18653/v1/2024.eacl-demo.16}
+}
 
 @inproceedings{lewis2020rag,
-  title = {Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks},
-  author = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and others},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
-  volume = {33},
-  pages = {9459--9474},
+  title = {Retrieval-augmented generation for knowledge-intensive NLP tasks},
+  author = {LEWIS P and PEREZ E and PIKTUS A and others},
   year = {2020},
+  booktitle = {Advances in Neural Information Processing Systems},
   url = {https://arxiv.org/abs/2005.11401},
-  note = {本地文件: papers/Int_2020_NeurIPS_Lewis_RAG.pdf}
+  note = {已有本地全文；开题正文编号5},
+  volume = {33},
+  pages = {9459--9474}
 }
 
 @inproceedings{karpukhin2020dpr,
-  title = {Dense Passage Retrieval for Open-Domain Question Answering},
-  author = {Karpukhin, Vladimir and Oguz, Barlas and Min, Sewon and others},
-  booktitle = {Proceedings of EMNLP},
-  pages = {6769--6781},
+  title = {Dense passage retrieval for open-domain question answering},
+  author = {KARPUKHIN V and OGUZ B and MIN S and others},
   year = {2020},
-  url = {https://aclanthology.org/2020.emnlp-main.550/},
-  note = {本地文件: papers/Int_2020_EMNLP_Karpukhin_DPR.pdf}
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing},
+  url = {https://doi.org/10.18653/v1/2020.emnlp-main.550},
+  note = {已有本地全文；开题正文编号19},
+  pages = {6769--6781},
+  doi = {10.18653/v1/2020.emnlp-main.550}
 }
 
 @inproceedings{chen2021finqa,
-  title = {FinQA: A Dataset of Numerical Reasoning over Financial Data},
-  author = {Chen, Zhiyu and Chen, Wenhu and Smiley, Charese and others},
-  booktitle = {Proceedings of EMNLP},
+  title = {FinQA: A dataset of numerical reasoning over financial data},
+  author = {CHEN Z and CHEN W and SMILEY C and others},
   year = {2021},
-  url = {https://arxiv.org/abs/2109.00122},
-  note = {本地文件: papers/Int_2021_EMNLP_Chen_FinQA.pdf}
+  booktitle = {Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing},
+  url = {https://doi.org/10.18653/v1/2021.emnlp-main.300},
+  note = {已有本地全文；开题正文编号6},
+  pages = {3697--3711},
+  doi = {10.18653/v1/2021.emnlp-main.300}
 }
 
 @inproceedings{zhu2021tatqa,
-  title = {TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance},
-  author = {Zhu, Fengbin and Lei, Wenqiang and Huang, Youcheng and others},
-  booktitle = {Proceedings of ACL},
+  title = {TAT-QA: A question answering benchmark on a hybrid of tabular and textual content in finance},
+  author = {ZHU F and LEI W and HUANG Y and others},
   year = {2021},
-  url = {https://arxiv.org/abs/2105.07624},
-  note = {本地文件: papers/Int_2021_ACL_Zhu_TATQA.pdf}
+  booktitle = {Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)},
+  url = {https://doi.org/10.18653/v1/2021.acl-long.254},
+  note = {已有本地全文；开题正文编号7},
+  pages = {3277--3287},
+  doi = {10.18653/v1/2021.acl-long.254}
 }
 
 @inproceedings{park2023generative,
@@ -52,70 +92,75 @@
 }
 
 @inproceedings{asai2024selfrag,
-  title = {Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection},
-  author = {Asai, Akari and Wu, Zeqiu and Wang, Yizhong and others},
-  booktitle = {International Conference on Learning Representations (ICLR)},
+  title = {Self-RAG: Learning to retrieve, generate, and critique through self-reflection},
+  author = {ASAI A and WU Z and WANG Y and others},
   year = {2024},
+  booktitle = {The Twelfth International Conference on Learning Representations},
   url = {https://arxiv.org/abs/2310.11511},
-  note = {本地文件: papers/Int_2024_ICLR_Asai_SelfRAG.pdf}
+  note = {已有本地全文；开题正文编号28}
 }
 
-@inproceedings{yan2024crag,
-  title = {Corrective Retrieval Augmented Generation},
-  author = {Yan, Shi-Qi and Gu, Jia-Chen and Zhu, Yun and Ling, Zhen-Hua},
-  booktitle = {Proceedings of ACL},
+@misc{yan2024crag,
+  title = {Corrective retrieval augmented generation},
+  author = {YAN S Q and GU J C and ZHU Y and others},
   year = {2024},
+  howpublished = {arXiv:2401.15884, 2024},
   url = {https://arxiv.org/abs/2401.15884},
-  note = {本地文件: papers/Int_2024_ACL_Yan_CRAG.pdf}
+  note = {已有本地全文；开题正文编号29}
 }
 
 @article{liu2024lost,
-  title = {Lost in the Middle: How Language Models Use Long Contexts},
-  author = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and others},
-  journal = {Transactions of the Association for Computational Linguistics (TACL)},
+  title = {Lost in the middle: How language models use long contexts},
+  author = {LIU N F and LIN K and HEWITT J and others},
+  year = {2024},
+  journal = {Transactions of the Association for Computational Linguistics},
+  url = {https://doi.org/10.1162/tacl_a_00638},
+  note = {已有本地全文；开题正文编号22},
   volume = {12},
   pages = {157--173},
-  year = {2024},
-  url = {https://aclanthology.org/2024.tacl-1.9/},
-  note = {本地文件: papers/Int_2024_TACL_Liu_LostInMiddle.pdf}
+  doi = {10.1162/tacl_a_00638}
 }
 
 @inproceedings{qian2024timer4,
-  title = {TimeR4: Time-aware Retrieval-Augmented Large Language Models for Temporal Knowledge Graph Question Answering},
-  author = {Qian, Xinying and Zhang, Ying and Zhao, Yu and others},
-  booktitle = {Proceedings of EMNLP},
-  pages = {6942--6952},
+  title = {TimeR4: Time-aware retrieval-augmented large language models for temporal knowledge graph question answering},
+  author = {QIAN X and ZHANG Y and ZHAO Y and others},
   year = {2024},
-  url = {https://aclanthology.org/2024.emnlp-main.394/},
-  note = {本地文件: papers/Int_2024_EMNLP_Qian_TimeR4.pdf}
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing},
+  url = {https://doi.org/10.18653/v1/2024.emnlp-main.394},
+  note = {已有本地全文；开题正文编号24},
+  pages = {6942--6952},
+  doi = {10.18653/v1/2024.emnlp-main.394}
 }
 
 @inproceedings{wu2024autogen,
-  title = {AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation},
-  author = {Wu, Qingyun and Bansal, Gagan and Zhang, Jieyu and others},
-  booktitle = {Conference on Language Modeling (COLM)},
+  title = {AutoGen: Enabling next-gen LLM applications via multi-agent conversation},
+  author = {WU Q and BANSAL G and ZHANG J and others},
   year = {2024},
+  booktitle = {First Conference on Language Modeling},
   url = {https://arxiv.org/abs/2308.08155},
-  note = {本地文件: papers/Int_2024_COLM_Wu_AutoGen.pdf}
+  note = {已有本地全文；开题正文编号27}
 }
 
 @inproceedings{chen2024bgem3,
-  title = {M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation},
-  author = {Chen, Jianlv and Xiao, Shitao and Zhang, Peitian and others},
-  booktitle = {Proceedings of ACL},
+  title = {M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation},
+  author = {CHEN J and XIAO S and ZHANG P and others},
   year = {2024},
-  url = {https://arxiv.org/abs/2402.03216},
-  note = {本地文件: papers/Int_2024_ACL_Chen_BGEM3.pdf}
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2024},
+  url = {https://doi.org/10.18653/v1/2024.findings-acl.137},
+  note = {已有本地全文；开题正文编号21},
+  pages = {2318--2335},
+  doi = {10.18653/v1/2024.findings-acl.137}
 }
 
 @inproceedings{ouyang2025hoh,
-  title = {HoH: A Dynamic Benchmark for Evaluating the Impact of Outdated Information on Retrieval-Augmented Generation},
-  author = {Ouyang, Jie and Pan, Tingyue and Cheng, Mingyue and others},
-  booktitle = {Proceedings of ACL},
-  pages = {6036--6063},
+  title = {HoH: A dynamic benchmark for evaluating the impact of outdated information on retrieval-augmented generation},
+  author = {OUYANG J and PAN T and CHENG M and others},
   year = {2025},
-  url = {https://aclanthology.org/2025.acl-long.301/},
-  note = {本地文件: papers/Int_2025_ACL_Ouyang_HoH.pdf}
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  url = {https://doi.org/10.18653/v1/2025.acl-long.301},
+  note = {已有本地全文；开题正文编号25},
+  pages = {6036--6063},
+  doi = {10.18653/v1/2025.acl-long.301}
 }
 
 @inproceedings{wei2025alignrag,
@@ -136,55 +181,57 @@
   note = {本地文件: papers/Int_2025_ACMTOIS_Huang_HallucinationSurvey.pdf}
 }
 
-% ========== 国内 A 类期刊（已下载全文） ==========
-
 @article{tian2025sage,
-  title = {从RAG到SAGE：现状与展望},
-  author = {田永林 and 王雨桐 and 王兴霞 and 杨静 and 沈甜雨 and 王建功 and 范丽丽 and 郭超 and 王寿文 and 赵勇 and 武万森 and 王飞跃},
-  journal = {自动化学报},
-  volume = {51},
-  number = {6},
-  pages = {1145--1169},
+  title = {从RAG到SAGE: 现状与展望},
+  author = {田永林 and 王雨桐 and 王兴霞 and others},
   year = {2025},
-  doi = {10.16383/j.aas.c240163},
-  note = {本地文件: papers/CN_2025_自动化学报_田永林_从RAG到SAGE.pdf}
+  journal = {自动化学报},
+  url = {https://doi.org/10.16383/j.aas.c240163},
+  note = {已有本地全文；开题正文编号15},
+  volume = {51},
+  pages = {1145--1169},
+  number = {6},
+  doi = {10.16383/j.aas.c240163}
 }
 
 @article{lu2026intelligence,
   title = {基于大模型的智能信息分析工作模式研究},
   author = {卢小宾 and 张周文韬 and 霍朝光},
-  journal = {情报学报},
-  volume = {45},
-  number = {1},
-  pages = {1--18},
   year = {2026},
-  note = {本地文件: papers/CN_2026_情报学报_卢小宾_基于大模型的智能信息分析工作模式研究.pdf}
+  journal = {情报学报},
+  url = {https://doi.org/10.3772/j.issn.1000-0135.2026.01.001},
+  note = {已有本地全文；开题正文编号16},
+  volume = {45},
+  pages = {1--18},
+  number = {1},
+  doi = {10.3772/j.issn.1000-0135.2026.01.001}
 }
 
 @article{wang2026knowledge,
   title = {论人工智能驱动的知识组织与知识服务},
   author = {王文韬 and 程坤 and 苏新宁},
-  journal = {情报学报},
-  volume = {45},
-  number = {9},
-  pages = {1290--1305},
   year = {2026},
-  doi = {10.3772/j.issn.1000-0135.2026.09.007},
-  note = {本地文件: papers/CN_2026_情报学报_王文韬_论人工智能驱动的知识组织与知识服务.pdf}
+  journal = {情报学报},
+  url = {https://doi.org/10.3772/j.issn.1000-0135.2026.09.007},
+  note = {已有本地全文；开题正文编号17},
+  volume = {45},
+  pages = {1290--1305},
+  number = {9},
+  doi = {10.3772/j.issn.1000-0135.2026.09.007}
 }
 
 @article{wu2026llmbert,
   title = {基于LLM-BERT协同框架的长文本关系识别},
-  author = {武帅 and 何琳 and 吕星月 and 陆滢洁 and 吴灿 and 王欣哲},
-  journal = {情报学报},
-  volume = {45},
-  number = {2},
-  pages = {303--318},
+  author = {武帅 and 何琳 and 吕星月 and others},
   year = {2026},
-  note = {本地文件: papers/CN_2026_情报学报_武帅_基于LLM-BERT协同框架的长文本关系识别.pdf}
+  journal = {情报学报},
+  url = {https://doi.org/10.3772/j.issn.1000-0135.2026.02.010},
+  note = {已有本地全文；开题正文编号23},
+  volume = {45},
+  pages = {303--318},
+  number = {2},
+  doi = {10.3772/j.issn.1000-0135.2026.02.010}
 }
-
-% ========== 国内 A 类期刊（仅书目，全文需通过知网/期刊官网/国家哲社文献中心获取） ==========
 
 @article{zhang2026ragse,
   title = {检索增强生成在软件工程中的应用综述},
@@ -201,10 +248,13 @@
 @article{lu2025digitalrisk,
   title = {中国企业数字技术风险暴露对企业价值的影响——来自大语言模型的文本分析证据},
   author = {陆瑶 and 施函青 and 周欣怡},
-  journal = {经济研究},
-  number = {2},
   year = {2025},
-  note = {全文未下载：需通过中国知网或国家哲学社会科学文献中心获取}
+  journal = {经济研究},
+  url = {https://www.sem.tsinghua.edu.cn/info/1189/32176.htm},
+  note = {尚缺全文（已保存书目及获取入口）；开题正文编号4},
+  volume = {60},
+  pages = {73--89},
+  number = {2}
 }
 
 @article{wei2025ragintel,
@@ -229,4 +279,170 @@
   year = {2026},
   doi = {10.16353/j.cnki.1000-7490.2026.12.013},
   note = {全文未下载：与本文 LangGraph+混合检索+消融设计高度相关，建议通过知网获取}
+}
+
+@article{proposal33_loughran,
+  title = {When is a liability not a liability? Textual analysis, dictionaries, and 10-Ks},
+  author = {LOUGHRAN T and MCDONALD B},
+  year = {2011},
+  journal = {The Journal of Finance},
+  url = {https://doi.org/10.1111/j.1540-6261.2010.01625.x},
+  note = {已有本地全文；开题正文编号3},
+  volume = {66},
+  pages = {35--65},
+  number = {1},
+  doi = {10.1111/j.1540-6261.2010.01625.x}
+}
+
+@article{proposal33_juttner,
+  title = {Supply chain risk management: Outlining an agenda for future research},
+  author = {JÜTTNER U and PECK H and CHRISTOPHER M},
+  year = {2003},
+  journal = {International Journal of Logistics Research and Applications},
+  url = {https://doi.org/10.1080/13675560310001627016},
+  note = {已有本地全文；开题正文编号8},
+  volume = {6},
+  pages = {197--210},
+  number = {4},
+  doi = {10.1080/13675560310001627016}
+}
+
+@article{proposal33_tang,
+  title = {Perspectives in supply chain risk management},
+  author = {TANG C S},
+  year = {2006},
+  journal = {International Journal of Production Economics},
+  url = {https://doi.org/10.1016/j.ijpe.2005.12.006},
+  note = {已有本地全文；开题正文编号9},
+  volume = {103},
+  pages = {451--488},
+  number = {2},
+  doi = {10.1016/j.ijpe.2005.12.006}
+}
+
+@article{proposal33_baryannis,
+  title = {Supply chain risk management and artificial intelligence: State of the art and future research directions},
+  author = {BARYANNIS G and VALIDI S and DANI S and others},
+  year = {2019},
+  journal = {International Journal of Production Research},
+  url = {https://doi.org/10.1080/00207543.2018.1530476},
+  note = {已有本地全文；开题正文编号10},
+  volume = {57},
+  pages = {2179--2202},
+  number = {7},
+  doi = {10.1080/00207543.2018.1530476}
+}
+
+@article{proposal33_song,
+  title = {供应链风险管理文献综述},
+  author = {宋华 and 杨晓叶},
+  year = {2020},
+  journal = {供应链管理},
+  url = {https://gylg.cbpt.cnki.net/portal/journal/portal/client/paper/cf48430b54da9441bd0b88f4faee517f},
+  note = {尚缺全文（已保存书目及获取入口）；开题正文编号11},
+  volume = {1},
+  pages = {33--45},
+  number = {3}
+}
+
+@article{proposal33_li_risk,
+  title = {供应链风险识别、评估与缓解研究综述},
+  author = {李雪琴 and 胡永仕},
+  year = {2023},
+  journal = {物流技术},
+  url = {https://wljs.cbpt.cnki.net/portal/journal/portal/client/paper/7155815a25c8786423d5b38e5f19de3e},
+  note = {尚缺全文（已保存书目及获取入口）；开题正文编号12},
+  volume = {42},
+  pages = {122--126, 141},
+  number = {2}
+}
+
+@article{proposal33_security,
+  title = {供应链安全: 研究综述与展望},
+  author = {王慧 and 霍宝锋},
+  year = {2025},
+  journal = {控制与决策},
+  url = {https://kzyjc.alljournals.cn/kzyjc/article/abstract/20250201},
+  note = {已有本地全文；开题正文编号13},
+  volume = {40},
+  pages = {353--366},
+  number = {2},
+  doi = {10.13195/j.kzyjc.2024.1061}
+}
+
+@misc{proposal33_gao,
+  title = {Retrieval-augmented generation for large language models: A survey},
+  author = {GAO Y and XIONG Y and GAO X and others},
+  year = {2023},
+  howpublished = {arXiv:2312.10997, 2023},
+  url = {https://arxiv.org/abs/2312.10997},
+  note = {已有本地全文；开题正文编号14}
+}
+
+@article{proposal33_bm25,
+  title = {The probabilistic relevance framework: BM25 and beyond},
+  author = {ROBERTSON S and ZARAGOZA H},
+  year = {2009},
+  journal = {Foundations and Trends in Information Retrieval},
+  url = {https://doi.org/10.1561/1500000019},
+  note = {已有本地全文；开题正文编号18},
+  volume = {3},
+  pages = {333--389},
+  number = {4},
+  doi = {10.1561/1500000019}
+}
+
+@inproceedings{proposal33_sbert,
+  title = {Sentence-BERT: Sentence embeddings using Siamese BERT-networks},
+  author = {REIMERS N and GUREVYCH I},
+  year = {2019},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing},
+  url = {https://doi.org/10.18653/v1/D19-1410},
+  note = {已有本地全文；开题正文编号20},
+  pages = {3982--3992},
+  doi = {10.18653/v1/D19-1410}
+}
+
+@inproceedings{proposal33_react,
+  title = {ReAct: Synergizing reasoning and acting in language models},
+  author = {YAO S and ZHAO J and YU D and others},
+  year = {2023},
+  booktitle = {The Eleventh International Conference on Learning Representations},
+  url = {https://openreview.net/forum?id=WE_vluYUL-X},
+  note = {已有本地全文；开题正文编号26}
+}
+
+@article{proposal33_ji,
+  title = {Survey of hallucination in natural language generation},
+  author = {JI Z and LEE N and FRIESKE R and others},
+  year = {2023},
+  journal = {ACM Computing Surveys},
+  url = {https://doi.org/10.1145/3571730},
+  note = {已有本地全文；开题正文编号30},
+  volume = {55},
+  pages = {248:1--248:38},
+  number = {12},
+  doi = {10.1145/3571730}
+}
+
+@inproceedings{proposal33_ares,
+  title = {ARES: An automated evaluation framework for retrieval-augmented generation systems},
+  author = {SAAD-FALCON J and KHATTAB O and POTTS C and others},
+  year = {2024},
+  booktitle = {Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)},
+  url = {https://doi.org/10.18653/v1/2024.naacl-long.20},
+  note = {已有本地全文；开题正文编号32},
+  pages = {338--354},
+  doi = {10.18653/v1/2024.naacl-long.20}
+}
+
+@inproceedings{proposal33_factscore,
+  title = {FActScore: Fine-grained atomic evaluation of factual precision in long form text generation},
+  author = {MIN S and KRISHNA K and LYU X and others},
+  year = {2023},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  url = {https://doi.org/10.18653/v1/2023.emnlp-main.741},
+  note = {已有本地全文；开题正文编号33},
+  pages = {12076--12100},
+  doi = {10.18653/v1/2023.emnlp-main.741}
 }
