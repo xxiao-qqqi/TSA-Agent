@@ -1,7 +1,8 @@
 from pathlib import Path
 from html import escape
 from PIL import Image, ImageDraw, ImageFont
-import math,sys
+import math,sys,os
+from functools import lru_cache
 
 ROOT=Path(__file__).resolve().parent
 proposal_mode='--proposal-stage' in sys.argv
@@ -9,11 +10,23 @@ W,H,S=1500,1300,2
 im=Image.new('RGB',(W*S,H*S),'white');d=ImageDraw.Draw(im)
 parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="100%" height="100%" fill="white"/>']
 blue='#294c68';edge='#a5b6c2';ink='#243b4b';teal='#286865'
+
+@lru_cache(maxsize=None)
+def load_font(size,bold=False):
+ candidates=[os.environ.get('TSA_FONT_BOLD' if bold else 'TSA_FONT_REGULAR'),
+  'C:/Windows/Fonts/msyhbd.ttc' if bold else 'C:/Windows/Fonts/msyh.ttc',
+  '/System/Library/Fonts/PingFang.ttc',
+  '/System/Library/Fonts/Supplemental/Songti.ttc',
+  '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc']
+ for candidate in candidates:
+  if candidate and Path(candidate).is_file():
+   return ImageFont.truetype(candidate,size*S)
+ raise RuntimeError('No Chinese font found; set TSA_FONT_REGULAR and TSA_FONT_BOLD to font files.')
 def box(x,y,w,h,fill='#f6f8fa',stroke=edge):
  d.rounded_rectangle((x*S,y*S,(x+w)*S,(y+h)*S),radius=8*S,fill=fill,outline=stroke,width=2*S)
  parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
 def text(x,y,s,size=29,b=False,color=ink,center=False):
- f=ImageFont.truetype('C:/Windows/Fonts/msyhbd.ttc' if b else 'C:/Windows/Fonts/msyh.ttc',size*S)
+ f=load_font(size,b)
  if center:x-=d.textlength(s,font=f)/(2*S)
  d.text((x*S,y*S),s,font=f,fill=color,anchor='lt')
  parts.append(f'<text x="{x}" y="{y}" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, sans-serif" font-size="{size}" font-weight="{700 if b else 400}" fill="{color}">{escape(s)}</text>')
