@@ -1,0 +1,48 @@
+# 硅基流动（SiliconFlow）LLM 消融实验配置
+# 密钥放在 .env 的 SILICONFLOW_API_KEY（已 gitignore），勿写入本文件。
+# 运行：python experiments/run_ablation.py --config configs/experiment_siliconflow.yaml --out outputs/ablation_sf
+
+name: siliconflow_qwen3_30b_a3b
+seed: 42
+max_iterations: 2
+max_retries: 2
+verifier_threshold: 0.75
+tags:
+  - langgraph
+  - annual-report-rag
+  - siliconflow
+
+model:
+  provider: openai                       # SiliconFlow 兼容 OpenAI 协议；_llm() 按 base_url 路由
+  model_name: Qwen/Qwen3-30B-A3B-Instruct-2507  # 非思考型 MoE，响应快且中文财务问答稳定
+  temperature: 0.0
+  max_tokens: 512
+  api_key_env: SILICONFLOW_API_KEY
+  base_url: https://api.siliconflow.cn/v1
+
+retrieval:
+  embedding_model: BAAI/bge-small-zh-v1.5
+  device: cuda
+  chunk_size: 800
+  chunk_overlap: 120
+  top_k: 8
+  bm25_weight: 0.5
+  rerank_top_k: 4
+  vector_collection: tsa_annual_reports
+  temporal_decay_lambda: 0.35
+  expert_names: [financial, violation, chain, report_text]
+  reranker_model: BAAI/bge-reranker-large
+
+ablation:
+  use_query_rewrite: false
+  use_hybrid_retrieval: true
+  use_rerank: true
+  use_financial_api: false
+  use_reflection: false
+  use_citation: true
+  use_evaluation: false
+  use_struct_chunk: true
+  use_metadata_filter: true
+  use_temporal_rerank: true
+  use_verifier: true
+  use_multi_expert: true

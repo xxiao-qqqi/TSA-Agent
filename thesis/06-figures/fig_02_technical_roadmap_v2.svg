@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1318" viewBox="0 0 1000 1318" font-family="Microsoft YaHei, SimSun, SimHei, sans-serif">
+  <defs>
+    <marker id="arrowBold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrowThin" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="1318" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="500" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">面向供应链风险识别的时效感知检索增强多智能体方法研究（TSA-Agent）——技术路线图</text>
+  <text x="500" y="55" text-anchor="middle" font-size="11" fill="#6b7280">北京工业大学本科毕业设计（论文）　｜　研究思路—研究内容—研究方法四层对应关系</text>
+
+  <!-- 列头 -->
+  <rect x="24" y="72" width="150" height="38" fill="#e8eef6" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="99" y="97" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">研究思路</text>
+  <rect x="200" y="72" width="600" height="38" fill="#e8eef6" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="500" y="97" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">研究内容</text>
+  <rect x="826" y="72" width="150" height="38" fill="#e8eef6" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="901" y="97" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">研究方法</text>
+
+  <!-- ==================== 第一层：提出问题 ==================== -->
+  <rect x="24" y="126" width="150" height="230" fill="#f3f6fa" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="99" y="235" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">提出问题</text>
+  <text x="99" y="258" text-anchor="middle" font-size="11.5" fill="#374151">背景痛点与</text>
+  <text x="99" y="275" text-anchor="middle" font-size="11.5" fill="#374151">RQ1–RQ3</text>
+
+  <rect x="200" y="126" width="600" height="230" fill="#fbfcfe" stroke="#4b5563" stroke-width="1.2" stroke-dasharray="6,4" rx="3"/>
+  <text x="212" y="143" font-size="11.5" font-weight="700" fill="#374151">一、需求痛点、研究定位与RQ1–RQ3界定</text>
+  <rect x="212" y="152" width="576" height="188" fill="#ffffff" stroke="#1f2937" stroke-width="1.3"/>
+  <g font-size="12.5" fill="#1f2937">
+    <text x="224" y="174">宏观：资本市场披露与供应链风险跨主体传导，投研风控高后果决策要求证据可溯</text>
+    <text x="224" y="193">中观：RAG范式、长上下文「中间遗失」、过期信息干扰、单轮生成缺证据检验</text>
+    <text x="224" y="212">中观：多智能体与Agentic RAG为独立证据核验提供可行路径</text>
+    <text x="224" y="231">微观：财务/违规/产业链/年报文本四类数据异质，固定长度切块割裂章节与口径</text>
+    <text x="224" y="250">微观：基础RAG时效错配率0.950，单智能体缺独立复核</text>
+    <text x="224" y="269">RQ1 结构感知索引（切块与公司/年份/类型元数据），兼顾相关性与可过滤性</text>
+    <text x="224" y="288">RQ2 时效感知检索与重排降低时间错配</text>
+    <text x="224" y="307">RQ3 多智能体「检索—核验」协作相比单智能体能否显著提升事实一致性</text>
+    <text x="224" y="326">定位：提出TSA-Agent方法，提升风险识别与问答的准确率、时效性、可溯源性</text>
+  </g>
+
+  <rect x="826" y="126" width="150" height="230" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="901" y="200" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">文献研究法</text>
+  <line x1="846" y1="212" x2="956" y2="212" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="11" fill="#374151" text-anchor="middle">
+    <text x="901" y="232">调研宏观/中观/微观</text>
+    <text x="901" y="248">背景与痛点</text>
+    <text x="901" y="264">凝练机制、界定边界</text>
+    <text x="901" y="280">分解RQ1–RQ3</text>
+  </g>
+
+  <!-- 第一层横向对应 -->
+  <line x1="174" y1="241" x2="196" y2="241" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrowThin)"/>
+  <line x1="800" y1="241" x2="822" y2="241" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrowThin)"/>
+
+  <!-- 粗纵向箭头 1→2 -->
+  <line x1="99" y1="358" x2="99" y2="380" stroke="#1f2937" stroke-width="3.2" marker-end="url(#arrowBold)"/>
+  <line x1="500" y1="358" x2="500" y2="380" stroke="#1f2937" stroke-width="3.2" marker-end="url(#arrowBold)"/>
+  <line x1="901" y1="358" x2="901" y2="380" stroke="#1f2937" stroke-width="3.2" marker-end="url(#arrowBold)"/>
+
+  <!-- ==================== 第二层：分析问题 ==================== -->
+  <rect x="24" y="384" width="150" height="196" fill="#f3f6fa" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="99" y="476" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">分析问题</text>
+  <text x="99" y="499" text-anchor="middle" font-size="11.5" fill="#374151">文献梳理与</text>
+  <text x="99" y="516" text-anchor="middle" font-size="11.5" fill="#374151">方案设计</text>
+
+  <rect x="200" y="384" width="600" height="196" fill="#fbfcfe" stroke="#4b5563" stroke-width="1.2" stroke-dasharray="6,4" rx="3"/>
+  <text x="212" y="401" font-size="11.5" font-weight="700" fill="#374151">二、文献梳理、机制凝练与总体方案及评测口径设计</text>
+  <rect x="212" y="410" width="576" height="150" fill="#ffffff" stroke="#1f2937" stroke-width="1.3"/>
+  <g font-size="12.5" fill="#1f2937">
+    <text x="224" y="432">文献梳理：RAG范式、长上下文、Agentic RAG与多智能体协作、金融文档理解</text>
+    <text x="224" y="451">机制凝练：结构感知索引、时间衰减重排、检索—核验协作三条机制及方法边界</text>
+    <text x="224" y="470">方法框架：TSA-Agent总体架构与LangGraph双状态图流程设计</text>
+    <text x="224" y="489">数据规划：11家A股公司2020—2024年；54份年报PDF、56份违规/问询公告</text>
+    <text x="224" y="508">数据结构：21,086个chunk、1,298行财务指标、635条供应链记录、MySQL 8张业务表</text>
+    <text x="224" y="527">评测设计：424道带证据评测题（510条证据）与三个目标对应RQ1/RQ2/RQ3</text>
+    <text x="224" y="546">评测口径：准确率、top5、时效错配率、忠实度，形成可复现评测口径</text>
+  </g>
+
+  <rect x="826" y="384" width="150" height="196" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="901" y="441" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">实证分析法</text>
+  <text x="901" y="459" text-anchor="middle" font-size="10.5" fill="#374151">（研究设计与实验法）</text>
+  <line x1="846" y1="471" x2="956" y2="471" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="11" fill="#374151" text-anchor="middle">
+    <text x="901" y="491">设计方法框架与</text>
+    <text x="901" y="507">评测口径、指标体系</text>
+    <text x="901" y="523">规划四类数据与题集</text>
+    <text x="901" y="539">承接文献研究法</text>
+  </g>
+
+  <!-- 第二层横向对应 -->
+  <line x1="174" y1="482" x2="196" y2="482" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrowThin)"/>
+  <line x1="800" y1="482" x2="822" y2="482" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrowThin)"/>
+
+  <!-- 粗纵向箭头 2→3 -->
+  <line x1="99" y1="582" x2="99" y2="604" stroke="#1f2937" stroke-width="3.2" marker-end="url(#arrowBold)"/>
+  <line x1="500" y1="582" x2="500" y2="604" stroke="#1f2937" stroke-width="3.2" marker-end="url(#arrowBold)"/>
+  <line x1="901" y1="582" x2="901" y2="604" stroke="#1f2937" stroke-width="3.2" marker-end="url(#arrowBold)"/>
+
+  <!-- ==================== 第三层：解决问题 ==================== -->
+  <rect x="24" y="608" width="150" height="446" fill="#f3f6fa" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="99" y="825" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">解决问题</text>
+  <text x="99" y="848" text-anchor="middle" font-size="11.5" fill="#374151">方法实现与</text>
+  <text x="99" y="865" text-anchor="middle" font-size="11.5" fill="#374151">实验评测</text>
+
+  <rect x="200" y="608" width="600" height="446" fill="#fbfcfe" stroke="#4b5563" stroke-width="1.2" stroke-dasharray="6,4" rx="3"/>
+  <text x="212" y="625" font-size="11.5" font-weight="700" fill="#374151">三、TSA-Agent方法实现、原型系统与逐级消融评测</text>
+
+  <!-- 3.1 结构感知索引 -->
+  <rect x="212" y="638" width="576" height="119" fill="#ffffff" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="224" y="660" font-size="13" font-weight="700" fill="#111827">（1）结构感知索引〔回应RQ1〕</text>
+  <line x1="224" y1="667" x2="776" y2="667" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="12.5" fill="#1f2937">
+    <text x="224" y="686">800/120重叠切块，附公司/年份/文档类型元数据，构建21,086个chunk</text>
+    <text x="224" y="705">四类数据（财务/违规/产业链/年报文本）解析入库，MySQL 8张业务表</text>
+    <text x="224" y="724">以结构化索引与元数据过滤保留年报章节结构、口径与跨期信息</text>
+    <text x="224" y="743">支撑相关性与公司/年份/文档类型的可过滤检索〔RQ1〕</text>
+  </g>
+
+  <!-- 3.2 时效感知检索与多智能体证据核验 -->
+  <rect x="212" y="771" width="576" height="138" fill="#ffffff" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="224" y="793" font-size="13" font-weight="700" fill="#111827">（2）时效感知检索与多智能体证据核验〔回应RQ2、RQ3〕</text>
+  <line x1="224" y1="800" x2="776" y2="800" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="12.5" fill="#1f2937">
+    <text x="224" y="819">BM25＋向量混合检索（bge-small-zh-v1.5嵌入）＋bge-reranker-large重排</text>
+    <text x="224" y="838">λ=0.35时间衰减重排，降低时间错配；兼顾相关性与时效性〔RQ2〕</text>
+    <text x="224" y="857">四类专家financial / violation / chain / report_text并行检索（LangGraph双状态图）</text>
+    <text x="224" y="876">核验智能体阈值0.75、失败回查上限2，交叉复核证据一致性〔RQ3〕</text>
+    <text x="224" y="895">FastAPI 18个只读端点原型，输出带证据溯源的供应链风险识别结果</text>
+  </g>
+
+  <!-- 3.3 七组消融与预实验 -->
+  <rect x="212" y="923" width="576" height="119" fill="#ffffff" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="224" y="945" font-size="13" font-weight="700" fill="#111827">（3）七组消融实验与预实验验证</text>
+  <line x1="224" y1="952" x2="776" y2="952" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="12.5" fill="#1f2937">
+    <text x="224" y="971">六级逐级配置naive_rag→plus_metadata→plus_struct_chunk→plus_hybrid</text>
+    <text x="224" y="990">→plus_temporal_rerank→full_tsa_agent，另设single_agent对照（共7组）</text>
+    <text x="224" y="1009">60题×7组预实验：准确率0.398→0.482、top5 0.561→0.658</text>
+    <text x="224" y="1028">时效错配率0.950→0.054/0.104，full忠实度0.997；single_agent 0.484待复核</text>
+  </g>
+
+  <rect x="826" y="608" width="150" height="446" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="901" y="790" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">比较研究法</text>
+  <text x="901" y="808" text-anchor="middle" font-size="10.5" fill="#374151">（七组消融与对照）</text>
+  <line x1="846" y1="820" x2="956" y2="820" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="11" fill="#374151" text-anchor="middle">
+    <text x="901" y="840">六级逐级消融配置</text>
+    <text x="901" y="856">＋single_agent对照</text>
+    <text x="901" y="872">逐级量化模块贡献</text>
+  </g>
+  <line x1="846" y1="888" x2="956" y2="888" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="901" y="908" text-anchor="middle" font-size="11.5" font-weight="700" fill="#374151">辅助：实证分析法</text>
+  <text x="901" y="926" text-anchor="middle" font-size="10.5" fill="#374151">（系统设计与实验法）</text>
+
+  <!-- 第三层横向对应 -->
+  <line x1="174" y1="831" x2="196" y2="831" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrowThin)"/>
+  <line x1="800" y1="831" x2="822" y2="831" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrowThin)"/>
+
+  <!-- 粗纵向箭头 3→4 -->
+  <line x1="99" y1="1056" x2="99" y2="1078" stroke="#1f2937" stroke-width="3.2" marker-end="url(#arrowBold)"/>
+  <line x1="500" y1="1056" x2="500" y2="1078" stroke="#1f2937" stroke-width="3.2" marker-end="url(#arrowBold)"/>
+  <line x1="901" y1="1056" x2="901" y2="1078" stroke="#1f2937" stroke-width="3.2" marker-end="url(#arrowBold)"/>
+
+  <!-- ==================== 第四层：总结问题 ==================== -->
+  <rect x="24" y="1082" width="150" height="212" fill="#f3f6fa" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="99" y="1182" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">总结问题</text>
+  <text x="99" y="1205" text-anchor="middle" font-size="11.5" fill="#374151">全量复核与</text>
+  <text x="99" y="1222" text-anchor="middle" font-size="11.5" fill="#374151">论文定稿</text>
+
+  <rect x="200" y="1082" width="600" height="212" fill="#fbfcfe" stroke="#4b5563" stroke-width="1.2" stroke-dasharray="6,4" rx="3"/>
+  <text x="212" y="1099" font-size="11.5" font-weight="700" fill="#374151">四、全量复核、典型案例剖析与论文撰写答辩</text>
+  <rect x="212" y="1108" width="576" height="169" fill="#ffffff" stroke="#1f2937" stroke-width="1.3"/>
+  <g font-size="12.5" fill="#1f2937">
+    <text x="224" y="1130">424题全量七组消融与single_agent对照复核，核查0.484与0.482差异</text>
+    <text x="224" y="1149">典型供应链风险问答证据链案例剖析，结合full忠实度0.997检验可溯源性</text>
+    <text x="224" y="1168">归纳结构感知索引、时效感知重排、多智能体核验三条机制结论与局限</text>
+    <text x="224" y="1187">预期成果：TSA-Agent方法与原型、带证据评测题集、消融结果与可复现评测口径</text>
+    <text x="224" y="1206">论文结构：1绪论/2相关理论与方法概述/3结构感知索引与时效感知检索方法</text>
+    <text x="224" y="1225">　　　　　4多智能体证据核验与TSA-Agent方法/5实验与消融评测/结论</text>
+    <text x="224" y="1244">阶段安排：选题2026.09–11→开题2026.11–12→初稿2027.01–03（424题全量复核）</text>
+    <text x="224" y="1263">　　　　　→修改2027.03–04→定稿2027.05→答辩2027.06</text>
+  </g>
+
+  <rect x="826" y="1082" width="150" height="212" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="901" y="1147" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">案例分析法</text>
+  <text x="901" y="1165" text-anchor="middle" font-size="10.5" fill="#374151">（典型案例证据链）</text>
+  <line x1="846" y1="1177" x2="956" y2="1177" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="11" fill="#374151" text-anchor="middle">
+    <text x="901" y="1197">供应链风险问答</text>
+    <text x="901" y="1213">证据链剖析</text>
+    <text x="901" y="1229">全量复核沿用</text>
+    <text x="901" y="1245">比较研究法</text>
+  </g>
+
+  <!-- 第四层横向对应 -->
+  <line x1="174" y1="1188" x2="196" y2="1188" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrowThin)"/>
+  <line x1="800" y1="1188" x2="822" y2="1188" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrowThin)"/>
+
+  <!-- 图注 -->
+  <text x="500" y="1310" text-anchor="middle" font-size="10.5" fill="#6b7280">注：三列逐层对齐，虚线框为研究内容分组，实线框为具体内容，粗箭头表示四层递进，细箭头表示「思路—内容—方法」对应关系。</text>
+</svg>

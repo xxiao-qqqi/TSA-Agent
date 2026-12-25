@@ -336,9 +336,14 @@ def run_tsa_agent(
 ) -> TSAState:
     """运行一次完整 TSA-Agent 图调用。"""
     cfg = config or ExperimentConfig.from_yaml()
+    initial_state: dict[str, Any] = {"question": question}
+    for key in ("question_year", "company"):
+        if key in components:
+            initial_state[key] = components[key]
+    extra = {k: v for k, v in components.items() if k not in ("question_year", "company")}
     return build_tsa_graph(cfg).invoke(
-        {"question": question},
-        config={"configurable": {"experiment_config": cfg, **components}},
+        initial_state,
+        config={"configurable": {"experiment_config": cfg, **extra}},
     )
 
 

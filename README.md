@@ -41,7 +41,8 @@
 TSA-Agent/
 ├── configs/                  # Pydantic 配置 + YAML 消融开关
 │   ├── data.py / data.yaml           # 数据层配置
-│   └── experiment.py / experiment.yaml  # 实验配置、AblationConfig、ablation_chain()
+│   ├── experiment.py / experiment.yaml  # 实验配置、AblationConfig、ablation_chain()
+│   └── experiment_siliconflow.yaml   # 硅基流动 LLM 消融配置（密钥走 .env）
 ├── src/
 │   ├── data/                 # 数据模型、PDF 解析、切块、财务/评测集构造
 │   ├── retrieval/            # 结构切块、BM25+向量混合检索、时间衰减重排
@@ -68,6 +69,7 @@ TSA-Agent/
 ├── docs/
 │   ├── setup_mac.md                  # Mac 环境搭建与三种 MySQL 接法
 │   └── data_pipeline.md              # 数据流水线说明
+├── thesis/                   # 毕业论文独立目录（开题/中期/草稿/定稿/图表/文献/学校模板附表）
 ├── data/                     # raw / processed / benchmark 数据目录（.gitkeep）
 ├── requirements.txt          # 完整依赖（Windows GPU / 实验）
 ├── requirements-lite.txt     # 轻量依赖（Mac / 系统与接口开发）
@@ -126,6 +128,8 @@ MYSQL_PORT=3306
 MYSQL_USER=root
 MYSQL_PASSWORD=...
 MYSQL_DB=tsa_agent
+# 消融实验使用 SiliconFlow 时填写（兼容 OpenAI 协议，勿提交 .env）
+SILICONFLOW_API_KEY=...
 ```
 
 Mac 端三种接法（Docker 本地库 / Homebrew / SSH 隧道连 Windows 完整库）详见 `docs/setup_mac.md`。走 SSH 隧道时设 `MYSQL_PORT=13306` 即可，无需改代码。
@@ -214,8 +218,21 @@ naive_rag → plus_metadata → plus_struct_chunk → plus_hybrid
 运行消融实验（Windows 端，需准备好 `data/benchmark/qa.jsonl` 与 `data/processed/chunks.jsonl`）：
 
 ```bash
+# 默认离线 mock 模式
 python experiments/run_ablation.py --out outputs/ablation
+
+# 接入硅基流动真实 LLM + 本地 bge 稠密检索 / 交叉重排（GPU）
+python experiments/run_ablation.py \
+    --config configs/experiment_siliconflow.yaml \
+    --out outputs/ablation_sf \
+    --embedding-model BAAI/bge-small-zh-v1.5 \
+    --reranker BAAI/bge-reranker-large \
+    --device cuda
 ```
+
+`--config` 中 `model.provider: openai` + `base_url: https://api.siliconflow.cn/v1` 即可复用 `_llm()` 调用 SiliconFlow 的 OpenAI 兼容端点；密钥从 `.env` 的 `SILICONFLOW_API_KEY` 读取（run_ablation.py 会自动加载 `.env`，不覆盖已有环境变量）。账号可用模型可通过 `GET https://api.siliconflow.cn/v1/models` 查询，`configs/experiment_siliconflow.yaml` 默认使用非思考型 `Qwen/Qwen3-30B-A3B-Instruct-2507`；也可替换为 `deepseek-ai/DeepSeek-V3.2`、`deepseek-ai/DeepSeek-V4.1-Flash` 等。
+
+补充参数：`--limit N` 按 (年份, 题型) 分层抽样 N 题做快速验证；`--dense-embeddings PATH` 指定 chunk 嵌入缓存（默认 `outputs/cache/chunks_<模型名>.npy`，首次自动生成）；`--reranker` 启用本地 cross-encoder 重排；`--save-db` 将汇总写入 MySQL `experiment_runs` 表供 Mac 端 `/experiment-runs` 读取。准确率为剔除 `【来源】` 引用块后的数值代理命中率，汇总写入 `summary.json`，逐题明细写入 `metrics.jsonl`。
 
 ---
 

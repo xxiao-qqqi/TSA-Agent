@@ -7,6 +7,7 @@
 import math
 import re
 from collections import Counter
+from functools import lru_cache
 from typing import Any, Callable
 
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -27,8 +28,9 @@ def _ctx(config: RunnableConfig | None) -> tuple[ExperimentConfig, Configurable]
     return cfg, configurable
 
 
+@lru_cache(maxsize=100000)
 def _tokenize(text: str) -> list[str]:
-    """中文分词（jieba 不可用时退化为字/词元切分）。"""
+    """中文分词（jieba 不可用时退化为字/词元切分）；缓存避免逐题重复分词。"""
     try:
         import jieba
 
@@ -87,8 +89,11 @@ def _default_dense_scores(query: str, docs: list[Document]) -> list[float]:
     return [((q_hash + sum(ord(c) for c in d.get("text", ""))) % 97) / 97.0 for d in docs]
 
 
+_LLM_CACHE: dict[tuple, Any] = {}
+
+
 def _llm(cfg: ExperimentConfig):
-    """按配置惰性创建 ChatOpenAI（dashscope 兼容 OpenAI 协议）。"""
+    """按配置惰性创建并复用 ChatOpenAI（兼容 dashscope / SiliconFlow 等 OpenAI 协议）。"""
     import os
 
     from langchain_openai import ChatOpenAI
@@ -96,17 +101,30 @@ def _llm(cfg: ExperimentConfig):
     api_key = os.getenv(cfg.model.api_key_env)
     if not api_key:
         raise RuntimeError(f"未设置环境变量 {cfg.model.api_key_env}")
-    kwargs: dict[str, Any] = {
-        "model": cfg.model.model_name,
-        "temperature": cfg.model.temperature,
-        "max_tokens": cfg.model.max_tokens,
-        "api_key": api_key,
-    }
-    if cfg.model.base_url:
-        kwargs["base_url"] = cfg.model.base_url
-    elif cfg.model.provider == "dashscope":
-        kwargs["base_url"] = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-    return ChatOpenAI(**kwargs)
+    base_url = cfg.model.base_url or (
+        "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        if cfg.model.provider == "dashscope"
+        else None
+    )
+    cache_key = (
+        cfg.model.model_name,
+        cfg.model.temperature,
+        cfg.model.max_tokens,
+        base_url,
+        api_key,
+    )
+    if cache_key not in _LLM_CACHE:
+        kwargs: dict[str, Any] = {
+            "model": cfg.model.model_name,
+            "temperature": cfg.model.temperature,
+            "max_tokens": cfg.model.max_tokens,
+            "api_key": api_key,
+            "timeout": 120,
+        }
+        if base_url:
+            kwargs["base_url"] = base_url
+        _LLM_CACHE[cache_key] = ChatOpenAI(**kwargs)
+    return _LLM_CACHE[cache_key]
 
 
 # --------------------------------------------------------------------------- #
@@ -218,7 +236,10 @@ def generate_node(state: TSAState, config: RunnableConfig = None) -> dict[str, A
         if cfg.ablation.use_citation:
             answer = f"根据检索到的资料：{answer}"
     else:
-        system = "你是 TSA-Agent，基于给定资料严谨回答年报与财务相关问题，不要编造数据。"
+        system = (
+            "你是 TSA-Agent，基于给定资料严谨回答年报与财务相关问题，不要编造数据。"
+            "答案简洁，直接给出关键数值与结论（不超过 200 字），不要复述整段资料。"
+        )
         user = f"问题：{question}\n\n资料：\n{context}\n\n财务数据：{state.get('financial_context', {})}"
         answer = _llm(cfg).invoke([SystemMessage(content=system), HumanMessage(content=user)]).content
 
