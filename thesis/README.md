@@ -1,8 +1,8 @@
 # 毕业论文目录说明
 
-Mac 接续入口：`../docs/mac_thesis_handoff.md`。当前Word含用户手动修改，是文稿编辑基准；同名Markdown尚未完整回填这些正文修改。最新三级大纲为5章、35个三级标题；下述33.09%为扩充大纲前的历史压缩记录。
+当前开题稿：`01-proposal/开题报告-肖文杰_最小改动稿.docx`，另有同步Markdown和PDF。按用户要求，重新从原版《开题报告-肖文杰.docx》局部修改，仅补充回应导师四点意见所需的内容。原有章节、表述、个人信息和“国家自然科学基金”来源保留。修改说明见`01-proposal/最小改动说明_20261226.md`。
 
-当前开题稿：`01-proposal/开题报告_供应链风险识别_v5_适度精简稿.docx`（另有Markdown与PDF）。按用户最新要求，以v3为基准，参考文献前内容8528→5706个非空白字符，缩减33.09%；恢复必要的综述和论证。正式题目与系统一致，明确11家企业为开题试点，保留33条文献及角标。所引论文的统一全文目录为`08-references/papers/proposal_33/`，阅读与缺失全文状态见该目录README。
+Mac 接续入口：`../docs/mac_thesis_handoff.md`。最小改动稿Word为后续编辑基准，另附黄色标注对照版；保留五章及全部原大纲条目，仅增加5.2.3，共36个三级标题。原33条文献及原路线图`06-figures/fig_06_technical_roadmap_proposal.png`不变。新增实验均为研究计划，本轮未开展实验。用户原件、仓库v5保留；上一轮较大范围修改稿未纳入本次同步。下述历史压缩比例不作为本轮约束。原33篇文献全文索引见`08-references/papers/proposal_33/`，书目见`08-references/proposal_references_33.bib`。
 本文件夹独立管理毕业论文，不与项目代码、爬虫、数据分析脚本混淆。
 规则：
 1. 01-proposal：开题报告，提纲、正文、提交版
@@ -14,7 +14,7 @@ Mac 接续入口：`../docs/mac_thesis_handoff.md`。当前Word含用户手动�
 7. 07-tables：表格源文件
 8. 08-references：参考文献，优先维护 bib 文件；`papers/` 存已下载的全文 PDF，命名 `CN/Int_年份_期刊_一作_短题名.pdf`
 要求智能体行为：
-- 修改文稿时优先在对应 md 操作；
+- 当前开题报告以用户提供的Word为底稿，局部修改后同步同名Markdown；
 - 生成修改意见写在 revision-notes.md；
 - 图片输出统一放到 06-figures；
 - 引用文献统一写入 references.bib；
