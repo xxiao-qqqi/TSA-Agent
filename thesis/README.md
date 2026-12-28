@@ -1,11 +1,15 @@
 # 毕业论文目录说明
 
-当前开题稿：`01-proposal/开题报告-肖文杰_最小改动稿.docx`，另有同步Markdown和PDF。按用户要求，重新从原版《开题报告-肖文杰.docx》局部修改，仅补充回应导师四点意见所需的内容。原有章节、表述、个人信息和“国家自然科学基金”来源保留。修改说明见`01-proposal/最小改动说明_20261226.md`。
+开题已完成，最终文件位于 [01-proposal/毕设开题最终文件/](01-proposal/毕设开题最终文件/)：
 
-Mac 接续入口：`../docs/mac_thesis_handoff.md`。最小改动稿Word为后续编辑基准，另附黄色标注对照版；保留五章及全部原大纲条目，仅增加5.2.3，共36个三级标题。原33条文献及原路线图`06-figures/fig_06_technical_roadmap_proposal.png`不变。新增实验均为研究计划，本轮未开展实验。用户原件、仓库v5保留；上一轮较大范围修改稿未纳入本次同步。下述历史压缩比例不作为本轮约束。原33篇文献全文索引见`08-references/papers/proposal_33/`，书目见`08-references/proposal_references_33.bib`。
+- [开题报告表-肖文杰.pdf](01-proposal/毕设开题最终文件/开题报告表-肖文杰.pdf)
+- [开题答辩_肖文杰(1).pptx](<01-proposal/毕设开题最终文件/开题答辩_肖文杰(1).pptx>)
+
+以上两份为开题归档依据。旧开题迭代稿、黄色标注版、制作工程、生成路线图及临时缓存已清理；学校要求、参考文献和后续论文资料保留。Mac接续说明见 `../docs/mac_thesis_handoff.md`。
+
 本文件夹独立管理毕业论文，不与项目代码、爬虫、数据分析脚本混淆。
 规则：
-1. 01-proposal：开题报告，提纲、正文、提交版
+1. 01-proposal：开题最终报告、答辩PPT及学校题目要求
 2. 02-midterm：中期检查报告、进度日志
 3. 03-draft：迭代草稿，每次修改保留版本 + 修改笔记
 4. 04-final：送审/答辩最终版，同时保留 md、docx、pdf
@@ -14,8 +18,8 @@ Mac 接续入口：`../docs/mac_thesis_handoff.md`。最小改动稿Word为后�
 7. 07-tables：表格源文件
 8. 08-references：参考文献，优先维护 bib 文件；`papers/` 存已下载的全文 PDF，命名 `CN/Int_年份_期刊_一作_短题名.pdf`
 要求智能体行为：
-- 当前开题报告以用户提供的Word为底稿，局部修改后同步同名Markdown；
-- 生成修改意见写在 revision-notes.md；
+- 开题归档以“毕设开题最终文件”中的PDF和PPT为准；后续论文草稿放入03-draft，提交版放入04-final；
+- 论文修改记录写在对应阶段目录的 revision-notes.md；
 - 图片输出统一放到 06-figures；
 - 引用文献统一写入 references.bib；
 - 输出 Word / PDF 时，不要随意改动已经定稿的版本，另存新版本。
